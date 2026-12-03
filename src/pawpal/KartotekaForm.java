@@ -21,6 +21,9 @@ public class KartotekaForm {
 
     private PasManager manager;
 
+    // Psi prikazani u tabeli, istim redoslijedom kao redovi tabele
+    private ArrayList<Pas> psi = new ArrayList<>();
+
     public KartotekaForm() {
         manager = new PasManager();
 
@@ -34,36 +37,71 @@ public class KartotekaForm {
         loadDataIntoTable();
 
         upisiButton.addActionListener(e -> {
-            try {
-                String ime = imeField.getText().trim();
-                int dob = Integer.parseInt(dobField.getText().trim());
-                String pasmina = pasminaField.getText().trim();
-                String status = (String) statusCombo.getSelectedItem();
-                String velicina = (String) velicinaCombo.getSelectedItem();
-
-                if (ime.isEmpty() || pasmina.isEmpty()) {
-                    JOptionPane.showMessageDialog(null, "Ime i pasmina ne mogu biti prazni!");
-                    return;
-                }
-                if (dob < 0) {
-                    JOptionPane.showMessageDialog(null, "Dob ne može biti negativna!");
-                    return;
-                }
-
-                Pas p = new Pas(ime, dob, pasmina, status, velicina);
-                manager.addPas(p);
-
-                loadDataIntoTable();
-                ocistiPolja();
-
-            } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(null, "Dob mora biti cijeli broj!");
+            Pas p = procitajPolja();
+            if (p == null) {
+                return;
             }
+            manager.addPas(p);
+            loadDataIntoTable();
+            ocistiPolja();
+        });
+
+        // Klik na red tabele: ucitaj odabrani karton u polja za unos
+        psiTable.getSelectionModel().addListSelectionListener(e -> {
+            int red = psiTable.getSelectedRow();
+            if (red >= 0) {
+                Pas p = psi.get(red);
+                imeField.setText(p.getIme());
+                dobField.setText(String.valueOf(p.getDob()));
+                pasminaField.setText(p.getPasmina());
+                statusCombo.setSelectedItem(p.getStatus());
+                velicinaCombo.setSelectedItem(p.getVelicina());
+            }
+        });
+
+        azurirajButton.addActionListener(e -> {
+            int red = psiTable.getSelectedRow();
+            if (red < 0) {
+                JOptionPane.showMessageDialog(null, "Prvo odaberite psa u tabeli!");
+                return;
+            }
+            Pas izmijenjen = procitajPolja();
+            if (izmijenjen == null) {
+                return;
+            }
+            manager.updatePas(psi.get(red).getId(), izmijenjen);
+            loadDataIntoTable();
+            ocistiPolja();
         });
     }
 
+    // Procitaj i provjeri polja za unos; vraca null ako nesto nije u redu
+    private Pas procitajPolja() {
+        try {
+            String ime = imeField.getText().trim();
+            int dob = Integer.parseInt(dobField.getText().trim());
+            String pasmina = pasminaField.getText().trim();
+            String status = (String) statusCombo.getSelectedItem();
+            String velicina = (String) velicinaCombo.getSelectedItem();
+
+            if (ime.isEmpty() || pasmina.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Ime i pasmina ne mogu biti prazni!");
+                return null;
+            }
+            if (dob < 0) {
+                JOptionPane.showMessageDialog(null, "Dob ne može biti negativna!");
+                return null;
+            }
+            return new Pas(ime, dob, pasmina, status, velicina);
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(null, "Dob mora biti cijeli broj!");
+            return null;
+        }
+    }
+
     private void loadDataIntoTable() {
-        ArrayList<Pas> list = manager.getAllPsi();
+        psi = manager.getAllPsi();
 
         DefaultTableModel model = new DefaultTableModel();
         model.addColumn("Ime");
@@ -72,7 +110,7 @@ public class KartotekaForm {
         model.addColumn("Status");
         model.addColumn("Veličina");
 
-        for (Pas p : list) {
+        for (Pas p : psi) {
             model.addRow(new Object[]{
                     p.getIme(),
                     p.getDob(),

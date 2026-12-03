@@ -3,7 +3,9 @@ package pawpal;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoCursor;
 import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.Filters;
 import org.bson.Document;
+import org.bson.types.ObjectId;
 
 import java.util.ArrayList;
 
@@ -37,5 +39,10 @@ public class PasManager {
             ));
         }
         return list;
+    }
+
+    // Azuriraj postojeceg psa prema njegovom ID-u
+    public void updatePas(ObjectId id, Pas p) {
+        collection.replaceOne(Filters.eq("_id", id), p.toDocument());
     }
 }
