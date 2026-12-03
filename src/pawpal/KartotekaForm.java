@@ -2,6 +2,9 @@ package pawpal;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 
 public class KartotekaForm {
@@ -110,6 +113,26 @@ public class KartotekaForm {
                 manager.udomiPas(p.getId());
                 loadDataIntoTable();
                 ocistiPolja();
+            }
+        });
+
+
+        exportButton.addActionListener(e -> {
+            String izvjestaj =
+                    "Ukupno pasa: " + manager.ukupnoPasa() + "\n" +
+                            "U skloništu: " + manager.prebroji("status", "U skloništu") + "\n" +
+                            "Udomljeni: " + manager.prebroji("status", "Udomljen") + "\n" +
+                            "Na liječenju: " + manager.prebroji("status", "Na liječenju") + "\n" +
+                            "\n" +
+                            "Po veličini:\n" +
+                            "Mali: " + manager.prebroji("velicina", "Mali") + "\n" +
+                            "Srednji: " + manager.prebroji("velicina", "Srednji") + "\n" +
+                            "Veliki: " + manager.prebroji("velicina", "Veliki") + "\n";
+            try {
+                Files.writeString(Path.of("izvjestaj.txt"), izvjestaj);
+                JOptionPane.showMessageDialog(null, "Izvještaj je spremljen u datoteku izvjestaj.txt");
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(null, "Greška pri spremanju izvještaja: " + ex.getMessage());
             }
         });
     }

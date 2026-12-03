@@ -56,4 +56,14 @@ public class PasManager {
     public void udomiPas(ObjectId id) {
         collection.updateOne(Filters.eq("_id", id), Updates.set("status", "Udomljen"));
     }
+
+    // Ukupan broj pasa u bazi
+    public long ukupnoPasa() {
+        return collection.countDocuments();
+    }
+
+    // Broj pasa kojima polje ima zadanu vrijednost, npr. ("status", "Udomljen")
+    public long prebroji(String polje, String vrijednost) {
+        return collection.countDocuments(Filters.eq(polje, vrijednost));
+    }
 }
