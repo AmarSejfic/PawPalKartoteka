@@ -1,0 +1,41 @@
+package pawpal;
+
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoCursor;
+import com.mongodb.client.MongoDatabase;
+import org.bson.Document;
+
+import java.util.ArrayList;
+
+public class PasManager {
+    private final MongoCollection<Document> collection;
+
+    public PasManager() {
+        MongoDatabase db = MongoDBConnection.getDatabase();
+        collection = db.getCollection("psi");
+    }
+
+    // Snimi novog psa u bazu podataka
+    public void addPas(Pas p) {
+        collection.insertOne(p.toDocument());
+    }
+
+    // Vrati popis svih pasa pohranjenih u bazi podataka
+    public ArrayList<Pas> getAllPsi() {
+        ArrayList<Pas> list = new ArrayList<>();
+        MongoCursor<Document> cursor = collection.find().iterator();
+
+        while (cursor.hasNext()) {
+            Document d = cursor.next();
+            list.add(new Pas(
+                    d.getObjectId("_id"),
+                    d.getString("ime"),
+                    d.getInteger("dob"),
+                    d.getString("pasmina"),
+                    d.getString("status"),
+                    d.getString("velicina")
+            ));
+        }
+        return list;
+    }
+}

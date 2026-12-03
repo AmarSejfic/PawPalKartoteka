@@ -4,6 +4,11 @@ import org.bson.Document;
 import org.bson.types.ObjectId;
 
 public class Pas {
+
+    // Dozvoljene vrijednosti za padajuce popise
+    public static final String[] STATUSI = {"U skloništu", "Udomljen", "Na liječenju"};
+    public static final String[] VELICINE = {"Mali", "Srednji", "Veliki"};
+
     private ObjectId id;
     private String ime;
     private int dob;
