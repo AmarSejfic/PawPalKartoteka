@@ -4,6 +4,7 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoCursor;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Updates;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 
@@ -49,5 +50,10 @@ public class PasManager {
     // Obrisi psa iz baze prema njegovom ID-u
     public void deletePas(ObjectId id) {
         collection.deleteOne(Filters.eq("_id", id));
+    }
+
+    // Udomi psa: mijenja se samo status, pas ostaje u bazi
+    public void udomiPas(ObjectId id) {
+        collection.updateOne(Filters.eq("_id", id), Updates.set("status", "Udomljen"));
     }
 }

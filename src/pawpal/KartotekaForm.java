@@ -90,6 +90,28 @@ public class KartotekaForm {
                 ocistiPolja();
             }
         });
+
+        udomiButton.addActionListener(e -> {
+            int red = psiTable.getSelectedRow();
+            if (red < 0) {
+                JOptionPane.showMessageDialog(null, "Prvo odaberite psa u tabeli!");
+                return;
+            }
+            Pas p = psi.get(red);
+            if (p.getStatus().equals("Udomljen")) {
+                JOptionPane.showMessageDialog(null, p.getIme() + " je već udomljen!");
+                return;
+            }
+            int odgovor = JOptionPane.showConfirmDialog(null,
+                    "Potvrđujete li udomljenje psa " + p.getIme() + "?",
+                    "Udomljavanje",
+                    JOptionPane.YES_NO_OPTION);
+            if (odgovor == JOptionPane.YES_OPTION) {
+                manager.udomiPas(p.getId());
+                loadDataIntoTable();
+                ocistiPolja();
+            }
+        });
     }
 
     // Procitaj i provjeri polja za unos; vraca null ako nesto nije u redu
