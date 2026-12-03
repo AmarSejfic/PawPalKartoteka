@@ -45,4 +45,9 @@ public class PasManager {
     public void updatePas(ObjectId id, Pas p) {
         collection.replaceOne(Filters.eq("_id", id), p.toDocument());
     }
+
+    // Obrisi psa iz baze prema njegovom ID-u
+    public void deletePas(ObjectId id) {
+        collection.deleteOne(Filters.eq("_id", id));
+    }
 }

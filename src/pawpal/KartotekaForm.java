@@ -73,6 +73,23 @@ public class KartotekaForm {
             loadDataIntoTable();
             ocistiPolja();
         });
+
+        brisiButton.addActionListener(e -> {
+            int red = psiTable.getSelectedRow();
+            if (red < 0) {
+                JOptionPane.showMessageDialog(null, "Prvo odaberite psa u tabeli!");
+                return;
+            }
+            int odgovor = JOptionPane.showConfirmDialog(null,
+                    "Jeste li sigurni da želite izbrisati ovaj karton?",
+                    "Brisanje kartona",
+                    JOptionPane.YES_NO_OPTION);
+            if (odgovor == JOptionPane.YES_OPTION) {
+                manager.deletePas(psi.get(red).getId());
+                loadDataIntoTable();
+                ocistiPolja();
+            }
+        });
     }
 
     // Procitaj i provjeri polja za unos; vraca null ako nesto nije u redu
