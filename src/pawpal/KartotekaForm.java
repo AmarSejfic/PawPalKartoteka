@@ -48,6 +48,7 @@ public class KartotekaForm {
                 return;
             }
             manager.addPas(p);
+            Dnevnik.zapisi("Upisan pas: " + p.getIme());
             loadDataIntoTable();
             ocistiPolja();
         });
@@ -76,6 +77,7 @@ public class KartotekaForm {
                 return;
             }
             manager.updatePas(psi.get(red).getId(), izmijenjen);
+            Dnevnik.zapisi("Ažuriran pas: " + izmijenjen.getIme());
             loadDataIntoTable();
             ocistiPolja();
         });
@@ -92,6 +94,7 @@ public class KartotekaForm {
                     JOptionPane.YES_NO_OPTION);
             if (odgovor == JOptionPane.YES_OPTION) {
                 manager.deletePas(psi.get(red).getId());
+                Dnevnik.zapisi("Obrisan pas: " + psi.get(red).getIme());
                 loadDataIntoTable();
                 ocistiPolja();
             }
@@ -114,6 +117,7 @@ public class KartotekaForm {
                     JOptionPane.YES_NO_OPTION);
             if (odgovor == JOptionPane.YES_OPTION) {
                 manager.udomiPas(p.getId());
+                Dnevnik.zapisi("Udomljen pas: " + p.getIme());
                 loadDataIntoTable();
                 ocistiPolja();
             }
