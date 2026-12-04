@@ -66,4 +66,14 @@ public class PasManager {
     public long prebroji(String polje, String vrijednost) {
         return collection.countDocuments(Filters.eq(polje, vrijednost));
     }
+
+    // Pri prvom pokretanju (prazna baza) upisi cetiri psa
+    public void dodajPocetnePse() {
+        if (collection.countDocuments() == 0) {
+            addPas(new Pas(null, "Rex", 3, "Mješanac", "U skloništu", "Srednji"));
+            addPas(new Pas(null, "Luna", 2, "Labrador", "U skloništu", "Veliki"));
+            addPas(new Pas(null, "Boris", 7, "Mješanac", "U skloništu", "Srednji"));
+            addPas(new Pas(null, "Zara", 1, "Husky", "U skloništu", "Veliki"));
+        }
+    }
 }

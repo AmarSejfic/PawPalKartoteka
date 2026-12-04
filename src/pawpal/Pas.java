@@ -16,12 +16,7 @@ public class Pas {
     private String status;
     private String velicina;
 
-    // Novi pas, jos nema ID (MongoDB ga dodijeli pri upisu)
-    public Pas(String ime, int dob, String pasmina, String status, String velicina) {
-        this(null, ime, dob, pasmina, status, velicina);
-    }
-
-    // Pas ucitan iz baze, ima svoj ID
+    // Novi pas dobije null kao id (ID mu da MongoDB pri upisu)
     public Pas(ObjectId id, String ime, int dob, String pasmina, String status, String velicina) {
         this.id = id;
         this.ime = ime;

@@ -30,6 +30,9 @@ public class KartotekaForm {
     public KartotekaForm() {
         manager = new PasManager();
 
+        // Pri prvom pokretanju upisi pocetne pse
+        manager.dodajPocetnePse();
+
         // Napuni padajuce popise vrijednostima iz modela
         statusCombo.setModel(new DefaultComboBoxModel<>(Pas.STATUSI));
         velicinaCombo.setModel(new DefaultComboBoxModel<>(Pas.VELICINE));
@@ -154,7 +157,7 @@ public class KartotekaForm {
                 JOptionPane.showMessageDialog(null, "Dob ne može biti negativna!");
                 return null;
             }
-            return new Pas(ime, dob, pasmina, status, velicina);
+            return new Pas(null, ime, dob, pasmina, status, velicina);
 
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(null, "Dob mora biti cijeli broj!");
